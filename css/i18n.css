@@ -1,2 +1,4 @@
-body { zoom: 0.9; }
+/* Keep the visual scale consistently near 90% across browsers. */
+html { font-size: 90%; }
+body { font-size: 1rem; }
 .language-switcher{position:fixed;top:1.25rem;right:1.5rem;z-index:15;display:flex;padding:.2rem;border:1px solid #30363d;border-radius:7px;background:#161b22}.language-switcher button{border:0;border-radius:4px;padding:.28rem .5rem;color:#8b949e;background:transparent;font:700 .75rem/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer}.language-switcher button[aria-pressed="true"]{color:#e6edf3;background:#21262d}@media(max-width:760px){.language-switcher{top:.9rem;right:.85rem}}

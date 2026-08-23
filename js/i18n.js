@@ -8,6 +8,12 @@
   }};
   Object.assign(translations.zh, window.BILLBIF_PROJECT_ZH || {});
   const key = "billbif-language";
+  const pageMetadata = {
+    home: { number: null, en: "billbif | Engineering Portfolio", zh: "billbif｜工程作品集" },
+    mapless: { number: "01", en: "Map-less Navigation | billbif", zh: "無地圖自主導航系統｜billbif" },
+    "multi-robot": { number: "02", en: "Multi-Robot Coordination | billbif", zh: "多機器人協調系統｜billbif" },
+    "digital-twin": { number: "03", en: "Digital Twin & Heavy-Duty Platforms | billbif", zh: "數位孿生與重型自主平台｜billbif" }
+  };
   const setLanguage = language => {
     const lang = language === "zh" ? "zh" : "en";
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
@@ -15,6 +21,15 @@
       element.textContent = lang === "zh" ? translations.zh[element.dataset.i18n] || element.dataset.en : element.dataset.en;
     });
     document.querySelectorAll("[data-lang]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === lang)));
+    const metadata = pageMetadata[document.body.dataset.page];
+    if (metadata) {
+      document.title = lang === "zh" ? metadata.zh : metadata.en;
+      const projectLabel = document.querySelector(".page-header .eyebrow");
+      if (projectLabel && metadata.number) projectLabel.textContent = lang === "zh" ? `計畫 ${metadata.number}` : `Project ${metadata.number}`;
+    }
+    const menu = document.querySelector(".menu-toggle");
+    if (menu) menu.setAttribute("aria-label", lang === "zh" ? "開啟導覽" : "Open navigation");
+    document.querySelector(".language-switcher")?.setAttribute("aria-label", lang === "zh" ? "語言" : "Language");
     localStorage.setItem(key, lang);
   };
   document.addEventListener("DOMContentLoaded", () => {
