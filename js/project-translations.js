@@ -1,4 +1,8 @@
 window.BILLBIF_PROJECT_ZH = {
+  "p2.archFigureCaption":"AMR、UAV 與融合系統架構圖。",
+  "p3.mappingFigureCaption":"跨運車定位融合系統架構圖。",
+  "p3.selectionTitle":"為什麼選擇這個定位融合架構？",
+  "p3.mappingRationale":"港口場域同時面臨 GNSS 遮蔽、多路徑效應，以及重複或特徵不足的地圖區域：SBG GNSS 在訊號品質良好時提供可靠的全球約束；NDT 以 LiDAR 與既有地圖匹配，但需要穩定的初始估計，否則可能發散。系統因此以依品質調整權重的 EKF 降低單一來源失效風險，並將全域修正與 KISS-ICP 的局部連續里程計分開，讓導航在修正長期漂移時仍維持平順的 odom → base_link 位姿。",
   "home.status":"網站正在建置中。",
   "p1.overviewText":"本計畫以自主移動機器人（AMR）驗證在缺乏先驗高精地圖的環境中，透過即時感知、建圖與探索逐步接近指定目標。系統將 LiDAR 環境掃描與 IMU 位姿資訊整合，持續更新可行駛區域與動態障礙資訊。",
   "p1.architectureText":"系統以 ROS 2 串接感知、定位、建圖、導航與底盤控制。目標位於已知區域時由 Nav2 規劃路徑；位於未知區域時，Frontier Exploration 選擇最接近最終目標的已知／未知邊界，產生中繼航點並逐步擴張地圖。",
@@ -18,3 +22,13 @@ window.BILLBIF_PROJECT_ZH = {
   "p3.portText":"台中港感知規劃以安全與遠端接管為目標：高速直行的有效偵測距離設定為至少 35 m、低速轉彎路徑覆蓋至少 5–6 m、側向掃掠外擴至少 1.5 m，並要求 360° 車體周邊視野與近場低盲區解析度。",
   "p3.resultsText":"已提出定位融合、拓撲路網與動態 Route Graph 的系統設計；OCC 可依施工、事故或交通管制更新路網而不需重新建圖。下方影片展示建圖成果。"
 };
+Object.assign(window.BILLBIF_PROJECT_ZH, {
+  "p3.selectionTitle":"定位融合設計",
+  "p3.mappingRationale":"此定位層的設計目標是在大型戶外與半室內港口場域中，同時維持全域位置一致性與導航所需的連續局部位姿。港口常有 GNSS 遮蔽、多路徑效應，以及重複或特徵不足的地圖區域：SBG GNSS 在訊號品質良好時提供可靠的全球約束；NDT 以 LiDAR 與既有地圖匹配，但需要穩定的初始估計，否則可能發散。系統因此以依品質調整權重的 EKF 降低單一來源失效風險，並將全域修正與 KISS-ICP 的局部連續里程計分開，讓導航在修正長期漂移時仍維持平順的 odom → base_link 位姿。",
+  "p3.carlaCaption":"CARLA 模擬建立的高精點雲。",
+  "p3.realCaption":"實體平台建立的高精點雲。",
+  "p3.navigationTitle":"Route 引導的自由規劃導航",
+  "p3.navigationText":"導航設計以 Route Server 表達場域的主要通行關係，提供巡檢與運輸任務可預期的拓撲骨架；同時保留 Nav2 的 Global Planner、Local Controller 與 Costmap，讓系統能在起點或目標不位於 Route Graph 節點時自由銜接首末段路徑，並依 LiDAR 即時處理局部障礙物與繞行需求。此分工讓 OCC 可因施工、事故或交通管制動態更新路網，而車端仍保有對環境變化的即時規劃能力。",
+  "p3.nav2Caption":"實體平台的 Nav2 路徑規劃與追蹤成果。",
+  "p3.confidentiality":"本計畫與合作廠商共同進行；為尊重場域、作業流程與資料保密需求，網站僅展示經整理後的技術架構、點雲與導航成果，不公開可辨識的場域細節。"
+});
