@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body, button, input, textarea, select { font-family: var(--font-sans); }
+code, pre, .card-index, .note-tag, .note-status { font-family: var(--font-mono); }
+
+/* Hero titles only: article headings remain controlled by their own content styles. */
+.hero h1 { font-size: clamp(2.35rem, 5.7vw, 4.8rem); }
+.page-header h1 { font-size: clamp(1.95rem, 4.5vw, 3.35rem); }
+.notes-hero h1, .note-body > h1 { font-size: clamp(2rem, 4.7vw, 3.9rem); }

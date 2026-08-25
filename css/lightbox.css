@@ -1,0 +1,28 @@
+body.lightbox-open { overflow: hidden; }
+
+main.content img:not([data-no-lightbox]):not(.lightbox-image) { cursor: zoom-in; }
+main.content a[href] img:not(.lightbox-image) { cursor: pointer; }
+
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.2rem; }
+.lightbox[hidden] { display: none; }
+.lightbox-backdrop { position: absolute; inset: 0; background: rgba(1, 4, 9, .9); }
+.lightbox-dialog { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(100%, 1600px); height: min(100%, 1000px); min-height: 0; pointer-events: none; }
+.lightbox-controls, .lightbox-caption { position: relative; z-index: 1; pointer-events: auto; }
+.lightbox-controls { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .45rem; padding-bottom: .65rem; }
+.lightbox-control { min-width: 2.4rem; min-height: 2.4rem; padding: .4rem .65rem; border: 1px solid var(--border); border-radius: 7px; color: var(--text); background: var(--sidebar); font: 600 .82rem/1 var(--font-sans, ui-sans-serif, system-ui, sans-serif); cursor: pointer; }
+.lightbox-control:hover, .lightbox-control:focus-visible { border-color: var(--accent); background: var(--raised); outline: none; }
+.lightbox-close { font-size: 1.15rem; }
+.lightbox-viewport { position: relative; min-width: 0; min-height: 0; overflow: hidden; pointer-events: auto; touch-action: none; }
+.lightbox-image { position: absolute; top: 50%; left: 50%; display: block; max-width: none; max-height: none; transform-origin: center; user-select: none; -webkit-user-drag: none; }
+.lightbox-viewport.is-draggable .lightbox-image { cursor: grab; }
+.lightbox-viewport.is-dragging .lightbox-image { cursor: grabbing; }
+.lightbox-caption { max-width: min(100%, 900px); margin: .65rem auto 0; color: var(--muted); font-size: .85rem; text-align: center; }
+.lightbox-caption:empty { display: none; }
+
+@media (max-width: 700px) {
+  .lightbox { padding: .6rem; }
+  .lightbox-dialog { width: 100%; height: 100%; }
+  .lightbox-controls { gap: .35rem; padding-bottom: .4rem; }
+  .lightbox-control { min-width: 2.25rem; min-height: 2.25rem; padding: .35rem .5rem; }
+  .lightbox-caption { margin-top: .4rem; font-size: .78rem; }
+}

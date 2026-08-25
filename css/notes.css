@@ -32,6 +32,15 @@
 .note-image-small { max-width: 360px; margin: 1.25rem 0; padding: .45rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .note-image-small img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .note-image-small figcaption { margin-top: .55rem; color: var(--muted); font-size: .8rem; }
+.markdown-note { margin-top: 2.75rem; }
+.markdown-note hr { margin: 2.8rem 0; border: 0; border-top: 1px solid var(--border); }
+.markdown-note h1, .markdown-note h2, .markdown-note h3, .markdown-note h4, .markdown-note h5, .markdown-note h6 { margin: 2.5rem 0 .9rem; }
+.markdown-note h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.markdown-note h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); }
+.markdown-note h3 { font-size: 1.25rem; }
+.markdown-note p { color: #c6d0db; }
+.markdown-note pre { margin-bottom: 1rem; }
+.markdown-image-reference { color: var(--muted); font-size: .9em; }
 .graph-topic { margin: 3.75rem 0 0; padding-top: 2.5rem; border-top: 1px solid var(--border); scroll-margin-top: 1.5rem; }
 .graph-topic:first-of-type { margin-top: 2.5rem; }
 .graph-topic h2 { margin-bottom: .65rem; }
