@@ -44,8 +44,17 @@
     return output.join("\n");
   };
 
-  fetch(container.dataset.markdownSource, { cache: "no-cache" })
-    .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text(); })
-    .then(markdown => { container.innerHTML = render(markdown); })
-    .catch(() => { container.innerHTML = "<p class=\"note-placeholder\">The installation note could not be loaded. Please refresh and try again.</p>"; });
+  let requestNumber = 0;
+  const load = language => {
+    const source = language === "zh" ? container.dataset.markdownSource : container.dataset.markdownSourceEn;
+    if (!source) return;
+    const currentRequest = ++requestNumber;
+    container.innerHTML = "";
+    fetch(source, { cache: "no-cache" })
+      .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text(); })
+      .then(markdown => { if (currentRequest === requestNumber) container.innerHTML = container.dataset.markdownFormat === "html" ? markdown : render(markdown); })
+      .catch(() => { if (currentRequest === requestNumber) container.innerHTML = "<p class=\"note-placeholder\">The installation note could not be loaded. Please refresh and try again.</p>"; });
+  };
+  document.addEventListener("billbif-languagechange", event => load(event.detail.language));
+  load(document.documentElement.lang === "zh-Hant" ? "zh" : "en");
 })();

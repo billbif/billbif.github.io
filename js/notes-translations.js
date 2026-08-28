@@ -26,6 +26,10 @@ window.BILLBIF_NOTES_ZH = {
   "notes.article.kicker":"Isaac Sim 技術筆記",
   "notes.installation.articleTitle":"安裝 Isaac Sim",
   "notes.installation.lead":"此筆記將整理建立可重現 Isaac Sim 開發環境的流程。",
+  "notes.installation.pageLead":"以 Docker、NVIDIA Container Toolkit 與 ROS 2 為核心的 Isaac Sim 5.x 安裝、啟動與通訊設定流程。",
+  "notes.installation.prerequisites":"先決條件",
+  "notes.installation.prerequisitesTextHtml":"先確認主機已安裝 Docker；可用 <code>docker run hello-world</code> 驗證。本頁依 Isaac Sim Docker 安裝流程整理，實際 image、版本與相依套件仍應以 <a href=\"https://docs.isaacsim.omniverse.nvidia.com/5.0.0/installation/install_container.html\">NVIDIA 官方文件</a>為準。",
+  "notes.installation.versionNoteHtml":"本筆記採用 <code>nvcr.io/nvidia/isaac-sim:5.1.0</code>；不同版本的容器指令、授權條款或相依套件可能不同。",
   "notes.actionGraph.articleTitle":"Action Graph 與 ROS 2 Bridge",
   "notes.actionGraph.lead":"此筆記將整理如何把 Isaac Sim 的資料流連接到 ROS 2。",
   "notes.coverage":"本筆記將涵蓋",
@@ -33,3 +37,25 @@ window.BILLBIF_NOTES_ZH = {
   "notes.actionGraph.coverage":"ROS 2 Bridge 啟用、Action Graph 節點、感測器 topic、TF 與時鐘同步。",
   "notes.placeholder":"示範內容已建立；後續可在此加入指令、圖片、設定檔與常見問題。"
 };
+
+(() => {
+  if (document.body?.dataset.page !== "notes-isaac-action-graph") return;
+  const copy = [
+    [".note-body > .lead", "A reference collection of complete Isaac Sim-to-ROS 2 Action Graphs and the corresponding node-configuration steps.", "依主題整理 Isaac Sim 與 ROS 2 串接時使用的完整 Action Graph，以及對應的節點設定步驟。"],
+    [".note-callout p", "Each topic starts with its complete primary architecture diagram, followed by the original setup screenshots for checking nodes, topics, and parameters step by step.", "每一節最上方皆為該主題最完整的主架構圖；下方保留原始操作截圖，方便逐步比對節點、topic 與參數設定。"],
+    ["#clock > p", "Publishes /clock from simulation time so ROS 2 nodes operate on a shared time base.", "以模擬時間發布 /clock，讓 ROS 2 節點在同一個時間基準下運作。"],
+    ["#lidar-2d > p", "2D LiDAR scan-data and ROS 2 topic-publication configuration.", "2D LiDAR 的掃描資料與 ROS 2 topic 發布設定。"],
+    ["#lidar-3d > p", "Builds an RTX LiDAR point-cloud data flow and connects it to ROS 2.", "以 RTX LiDAR 建立點雲資料流，並串接至 ROS 2。"],
+    ["#controller > p", "Converts ROS 2 control input into the simulated vehicle control data flow.", "將 ROS 2 控制輸入轉為模擬載具的控制資料流。"],
+    ["#imu > p", "IMU sensor-data publication and coordinate-frame configuration.", "IMU 感測資料發布與座標框架相關設定。"],
+    ["#odometry-tf > p", "Publishes odometry and TF to establish the simulated-vehicle pose data chain for ROS 2.", "發布 odometry 與 TF，建立模擬載具到 ROS 2 的位姿資料鏈。"],
+    ["#camera > p", "Camera sensor image and related ROS 2 information Action Graph configuration.", "Camera 感測器影像與相關 ROS 2 資訊的 Action Graph 設定。"],
+    ["#keyboard > p", "Connects keyboard input to vehicle control for testing manual operation in simulation.", "鍵盤輸入與載具控制的串接設定，可用於測試模擬中的手動操作。"]
+  ];
+  document.addEventListener("billbif-languagechange", event => {
+    copy.forEach(([selector, en, zh]) => {
+      const element = document.querySelector(selector);
+      if (element) element.textContent = event.detail.language === "zh" ? zh : en;
+    });
+  });
+})();

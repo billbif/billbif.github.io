@@ -24,6 +24,9 @@
     document.querySelectorAll("[data-i18n]").forEach(element => {
       element.textContent = lang === "zh" ? translations.zh[element.dataset.i18n] || element.dataset.en : element.dataset.en;
     });
+    document.querySelectorAll("[data-i18n-html]").forEach(element => {
+      element.innerHTML = lang === "zh" ? translations.zh[element.dataset.i18nHtml] || element.dataset.enHtml : element.dataset.enHtml;
+    });
     document.querySelectorAll("[data-lang]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === lang)));
     const metadata = pageMetadata[document.body.dataset.page];
     if (metadata) {
@@ -39,9 +42,11 @@
       if (back) back.textContent = lang === "zh" ? translations.zh["notes.backIsaac"] : "← Back to Isaac Sim";
     }
     localStorage.setItem(key, lang);
+    document.dispatchEvent(new CustomEvent("billbif-languagechange", { detail: { language: lang } }));
   };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-i18n]").forEach(element => { element.dataset.en = element.textContent; });
+    document.querySelectorAll("[data-i18n-html]").forEach(element => { element.dataset.enHtml = element.innerHTML; });
     document.querySelectorAll("[data-lang]").forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
     setLanguage(localStorage.getItem(key) || "en");
   });
