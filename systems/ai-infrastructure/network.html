@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="infra.network.meta">Public and Private Networks | AI Services &amp; Secure Infrastructure | billbif</title>
+  <link rel="stylesheet" href="../../css/style.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/i18n.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/typography.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/media.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/systems.css?v=20261213.2">
+  <script src="../../js/sidebar.js?v=20261213.2" defer></script>
+  <script src="../../js/systems-translations.js?v=20261213.2" defer></script>
+  <script src="../../js/i18n.js?v=20261213.2" defer></script>
+  <link rel="stylesheet" href="../../css/assistant.css?v=20261213.1">
+  <script type="module" src="../../js/assistant.js?v=20261213.1"></script>
+  <link rel="stylesheet" href="../../css/ambient.css?v=20261213.3">
+  <script src="../../js/ambient.js?v=20261213.3" defer></script>
+</head>
+<body data-page="systems-ai-infrastructure-network" data-base="../../">
+  <aside class="sidebar" id="site-sidebar" aria-label="Primary navigation"></aside>
+  <div class="page-shell">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="language-switcher" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <main class="content systems-content">
+      <header class="page-header">
+        <p class="eyebrow">
+          <a data-i18n="infra.title" href="index.html">AI Services &amp; Secure Infrastructure</a>
+        </p>
+        <h1 data-i18n="infra.network">Public and Private Networks</h1>
+        <p data-i18n="infra.network.lead" class="lead">The browser, private cross-host link, and compute services each operate in a separate network or process boundary.</p>
+      </header>
+      <section class="project-section">
+        <h2 data-i18n="infra.network.zones">Network Zones</h2>
+        <figure class="systems-figure systems-network">
+          <div class="systems-chain">
+            <div class="systems-node">
+              <strong data-i18n="infra.network.public">Public HTTPS</strong>
+              <span data-i18n="infra.network.public.text">Browser → tunnel edge → LOQ web tier</span>
+            </div>
+            <span class="systems-arrow" aria-hidden="true"></span>
+            <div class="systems-node">
+              <strong data-i18n="infra.network.transit">Private transport</strong>
+              <span data-i18n="infra.network.transit.text">LOQ guest → Host firewalls and Tailscale → PX10 Ingress</span>
+            </div>
+            <span class="systems-arrow" aria-hidden="true"></span>
+            <div class="systems-node">
+              <strong data-i18n="infra.network.compute">Isolated compute</strong>
+              <span data-i18n="infra.network.compute.text">PX10 guest over serial → Broker → app socket → local inference</span>
+            </div>
+          </div>
+          <figcaption data-i18n="infra.network.caption">The browser accesses the public origin. The LOQ web tier initiates the private session, and the PX10 application reaches its inference runtime locally.</figcaption>
+        </figure>
+        <p data-i18n="infra.network.publicText">Visitors reach the published HTTPS origin and the application’s same-origin API. The edge host forwards traffic to the first VM. The web runtime on that VM makes the internal call on behalf of the application. Private endpoints and management interfaces sit outside the browser’s access path.</p>
+        <p data-i18n="infra.network.entries">The reported public homepage check used Cloudflare Quick Tunnel. The AI Chat release documents a separate Tailscale Funnel entry on LOQ, with public uploads and streaming still awaiting verification.</p>
+        <p data-i18n="infra.network.computeText">Tailscale carries the host-to-host traffic. On the compute side, the ingress process relays to a guest over Virtio Serial. The guest returns verified operations through a separate serial channel, leaving the application sockets and model endpoints local to the compute host.</p>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="infra.network.authorization">Connectivity and Operation Authorization</h2>
+        <p data-i18n="infra.network.authorizationText">A firewall grant and runtime lease allow a transport connection to reach the PX10 ingress. mTLS establishes the transport client’s identity. The Broker and app adapter then decide whether that identity may invoke a particular operation or workspace. Revoking an application grant can disable that application while the shared health endpoint remains available.</p>
+        <p data-i18n="infra.network.sessions">The reviewed Quick Tunnel configuration gives holders of the URL shared access to the selected remote workspace. Workspace policy on the backend and access from a public browser therefore represent different trust boundaries.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

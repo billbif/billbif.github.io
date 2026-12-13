@@ -1,4 +1,32 @@
-/* Keep the visual scale consistently near 90% across browsers. */
-html { font-size: 90%; }
-body { font-size: 1rem; }
-.language-switcher{position:fixed;top:1.25rem;right:1.5rem;z-index:15;display:flex;padding:.2rem;border:1px solid #30363d;border-radius:7px;background:#161b22}.language-switcher button{border:0;border-radius:4px;padding:.28rem .5rem;color:#8b949e;background:transparent;font:700 .75rem/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer}.language-switcher button[aria-pressed="true"]{color:#e6edf3;background:#21262d}@media(max-width:760px){.language-switcher{top:.9rem;right:.85rem}}
+.language-switcher {
+  position: fixed;
+  inset: 1.15rem 1.4rem auto auto;
+  z-index: 15;
+  display: flex;
+  gap: .15rem;
+  padding: .22rem;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--sidebar);
+}
+
+.language-switcher button {
+  min-width: 2.5rem;
+  min-height: 2rem;
+  padding: .3rem .55rem;
+  border: 0;
+  border-radius: .4rem;
+  color: var(--muted);
+  background: transparent;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-switcher button:hover { color: var(--text); }
+.language-switcher button[aria-pressed="true"] { color: var(--accent-strong); background: var(--raised); }
+
+@media (max-width: 760px) {
+  .language-switcher { inset: .8rem .8rem auto auto; }
+  .language-switcher button { min-height: 36px; }
+}

@@ -1,0 +1,316 @@
+.systems-content .eyebrow a {
+  text-decoration: none;
+}
+
+.systems-content .eyebrow a:hover {
+  text-decoration: underline;
+}
+
+.systems-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.systems-index a {
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  height: 100%;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-gradient);
+  text-decoration: none;
+}
+
+.systems-index a strong { font-weight: 650; }
+.systems-index a span { color: var(--body-text); font-size: .88rem; }
+
+.systems-index a:hover {
+  border-color: var(--accent);
+}
+
+.systems-list,
+.systems-flow {
+  padding-inline-start: 1.4rem;
+  color: var(--body-text);
+}
+
+.systems-list li + li,
+.systems-flow li + li {
+  margin-top: .6rem;
+}
+
+.systems-flow {
+  padding: .85rem 1.1rem .85rem 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.systems-definitions {
+  display: grid;
+  gap: .8rem;
+  margin: 0;
+}
+
+.systems-definitions > div {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.systems-definitions dt {
+  font-weight: 700;
+}
+
+.systems-definitions dd {
+  margin: .35rem 0 0;
+  color: var(--body-text);
+}
+
+.systems-figure {
+  margin: 0 0 1.4rem;
+  padding: clamp(.8rem, 2.4vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-gradient);
+}
+
+.systems-figure figcaption {
+  margin-top: .95rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.systems-architecture > .systems-node {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.systems-zone {
+  padding: clamp(.7rem, 1.8vw, 1rem);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.systems-zone h3 {
+  margin-bottom: .8rem;
+  color: var(--accent);
+  font-size: .98rem;
+}
+
+.systems-chain {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .3rem;
+  grid-auto-columns: auto minmax(0, 1fr);
+}
+
+.systems-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .28rem;
+  min-width: 0;
+  padding: .7rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--raised);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.systems-node span {
+  color: var(--body-text);
+  font-size: .8rem;
+}
+
+.systems-connection,
+.systems-arrow {
+  color: var(--accent);
+  font-size: .8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.systems-connection {
+  display: grid;
+  justify-items: center;
+  gap: .12rem;
+  padding: .55rem 0;
+}
+
+.systems-connection::after,
+.systems-arrow::after {
+  content: "";
+  width: .52rem;
+  height: .52rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.systems-arrow {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .3rem;
+  max-width: 5.4rem;
+  padding-inline: .15rem;
+}
+
+.systems-arrow::after {
+  transform: rotate(-45deg);
+}
+
+.systems-network .systems-node {
+  border-top: 2px solid var(--accent);
+}
+
+.systems-network .systems-node:nth-child(3) {
+  border-top-color: #869ee6;
+}
+
+.systems-network .systems-node:nth-child(5) {
+  border-top-color: #89b3cc;
+}
+
+.systems-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.systems-table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+
+.systems-table th,
+.systems-table td {
+  padding: .75rem .85rem;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.systems-table thead th {
+  background: var(--raised);
+}
+
+.systems-table tbody th {
+  background: var(--surface);
+}
+
+.systems-table td {
+  color: var(--body-text);
+}
+
+.systems-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+@media (max-width: 940px) and (min-width: 761px), (max-width: 650px) {
+  .systems-chain {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+
+  .systems-arrow {
+    max-width: none;
+    padding-block: .35rem;
+  }
+
+  .systems-arrow::after {
+    transform: rotate(45deg);
+  }
+}
+
+/* Case study landing and application sections share the same portfolio surfaces. */
+.case-header {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: clamp(1.4rem, 3.4vw, 2.9rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.1rem;
+  background: radial-gradient(ellipse at 95% 0, #293768, transparent 65%),
+    var(--surface-gradient);
+}
+
+.case-header h1 { max-width: 17ch; }
+:lang(zh-Hant) .case-header h1 { max-width: 15em; }
+
+.case-action {
+  display: inline-flex;
+  margin-top: 1.35rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.case-action:hover { text-decoration: underline; }
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  max-width: 960px;
+  margin: 0 0 3.25rem;
+}
+
+.case-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .25rem;
+  min-width: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-gradient);
+}
+
+.case-facts dt { color: var(--body-text); font-size: .87rem; line-height: 1.5; }
+.case-facts dd { margin: 0; color: var(--accent-strong); font: 600 clamp(1.2rem, 2.75vw, 1.8rem)/1.2 var(--font-mono); }
+
+.case-evidence { border-inline-start: 2px solid var(--accent); }
+.case-evidence a { font-weight: 650; }
+
+.systems-app {
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-gradient);
+}
+
+.systems-node--guest {
+  border-color: var(--border-strong);
+  background: linear-gradient(140deg, #293961, var(--raised));
+}
+
+.systems-table th { min-width: 7.25rem; }
+
+@media (max-width: 540px) {
+  .case-facts { gap: .45rem; margin-bottom: 2.5rem; }
+  .case-facts > div { padding: .6rem .5rem; }
+  .case-facts dt { font-size: .76rem; }
+
+  .systems-table tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    max-width: 8rem;
+    border-inline-end: 1px solid var(--border-strong);
+  }
+}

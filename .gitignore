@@ -18,3 +18,9 @@ node_modules/
 dist/
 build/
 coverage/
+
+# Local portfolio development and Jekyll
+/_development/
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata

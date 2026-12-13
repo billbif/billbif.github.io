@@ -1,7 +1,7 @@
 .project-figure { margin: 1.5rem 0 0; }
 .project-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #000; }
 .project-figure figcaption { margin-top: .7rem; color: var(--muted); font-size: .85rem; }
-.selection-rationale { margin-top: 1.25rem; padding: 1.15rem 1.25rem; border-left: 3px solid var(--accent); background: rgba(88,166,255,.06); border-radius: 0 8px 8px 0; }
+.selection-rationale { margin-top: 1.25rem; padding: 1.15rem 1.25rem; border-left: 3px solid var(--accent); background: var(--accent-wash); border-radius: 0 8px 8px 0; }
 .selection-rationale h3 { margin: 0 0 .5rem; font-size: 1rem; }
 .selection-rationale p { margin: 0; }
 .figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }

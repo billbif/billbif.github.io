@@ -1,4 +1,4 @@
-**Isaac Sim Docker installation ([Isaac Sim 5.0.0](https://docs.isaacsim.omniverse.nvidia.com/5.0.0/installation/install_container.html))**
+**Isaac Sim Docker installation ([Isaac Sim 5.0.0](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_container.html))**
 
 First make sure Docker is installed on the host. Use **docker run hello-world** to verify it, then install the Isaac Sim container in the order below. Commands can differ across Isaac Sim releases, so consult the official page for the current version.
 

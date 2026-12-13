@@ -28,7 +28,7 @@ window.BILLBIF_NOTES_ZH = {
   "notes.installation.lead":"此筆記將整理建立可重現 Isaac Sim 開發環境的流程。",
   "notes.installation.pageLead":"以 Docker、NVIDIA Container Toolkit 與 ROS 2 為核心的 Isaac Sim 5.x 安裝、啟動與通訊設定流程。",
   "notes.installation.prerequisites":"先決條件",
-  "notes.installation.prerequisitesTextHtml":"先確認主機已安裝 Docker；可用 <code>docker run hello-world</code> 驗證。本頁依 Isaac Sim Docker 安裝流程整理，實際 image、版本與相依套件仍應以 <a href=\"https://docs.isaacsim.omniverse.nvidia.com/5.0.0/installation/install_container.html\">NVIDIA 官方文件</a>為準。",
+  "notes.installation.prerequisitesTextHtml":"先確認主機已安裝 Docker；可用 <code>docker run hello-world</code> 驗證。本頁依 Isaac Sim Docker 安裝流程整理，實際 image、版本與相依套件仍應以 <a href=\"https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_container.html\">NVIDIA 官方文件</a>為準。",
   "notes.installation.versionNoteHtml":"本筆記採用 <code>nvcr.io/nvidia/isaac-sim:5.1.0</code>；不同版本的容器指令、授權條款或相依套件可能不同。",
   "notes.actionGraph.articleTitle":"Action Graph 與 ROS 2 Bridge",
   "notes.actionGraph.lead":"此筆記將整理如何把 Isaac Sim 的資料流連接到 ROS 2。",

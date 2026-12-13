@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="infra.overview.meta">AI Services &amp; Secure Infrastructure | billbif</title>
+  <link rel="stylesheet" href="../../css/style.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/i18n.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/typography.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/media.css?v=20261213.2">
+  <link rel="stylesheet" href="../../css/systems.css?v=20261213.2">
+  <script src="../../js/sidebar.js?v=20261213.2" defer></script>
+  <script src="../../js/systems-translations.js?v=20261213.2" defer></script>
+  <script src="../../js/i18n.js?v=20261213.2" defer></script>
+  <link rel="stylesheet" href="../../css/assistant.css?v=20261213.1">
+  <script type="module" src="../../js/assistant.js?v=20261213.1"></script>
+  <link rel="stylesheet" href="../../css/ambient.css?v=20261213.3">
+  <script src="../../js/ambient.js?v=20261213.3" defer></script>
+</head>
+<body data-page="systems-ai-infrastructure-overview" data-base="../../">
+  <aside class="sidebar" id="site-sidebar" aria-label="Primary navigation"></aside>
+  <div class="page-shell">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="language-switcher" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <main class="content systems-content">
+      <header class="page-header case-header">
+        <p data-i18n="infra.category" class="eyebrow">Systems &amp; Technology Development</p>
+        <h1 data-i18n="infra.title">AI Services &amp; Secure Infrastructure</h1>
+        <p data-i18n="infra.overview.lead" class="lead">I built a web service around existing local AI models. Two KVM guests separate the public entry and transport authentication from the compute host that runs the applications.</p>
+        <a class="case-action" href="architecture.html" data-i18n="infra.overview.explore">Trace the request path →</a>
+      </header>
+      <dl class="case-facts">
+        <div>
+          <dt data-i18n="infra.facts.kvm">KVM gateway guests</dt>
+          <dd>2</dd>
+        </div>
+        <div>
+          <dt data-i18n="infra.facts.transfer">Verified transfer per direction</dt>
+          <dd>1 MiB</dd>
+        </div>
+        <div>
+          <dt data-i18n="infra.facts.apps">AI application workflows</dt>
+          <dd>4</dd>
+        </div>
+      </dl>
+      <section class="project-section">
+        <h2 data-i18n="infra.overview.motivation">From Local Models to Browser Applications</h2>
+        <p data-i18n="infra.overview.motivationText">The goal was to make existing inference capacity usable from a standard browser. Visitors reach a public HTTPS endpoint without joining a VPN or using SSH. The edge host handles the web entry, and a private compute host runs application workers and model inference.</p>
+        <p data-i18n="infra.overview.goalText">The shared gateway carries approved operations across the two hosts. It lets text chat with document and image understanding, image generation, audio summarization, and paper translation evolve independently of the web tier and transport.</p>
+      </section>
+      <section class="project-section section-surface case-evidence">
+        <h2 data-i18n="infra.overview.milestone">What the Tests Verified</h2>
+        <p data-i18n="infra.overview.milestoneText">The physical dual-KVM transport passed cross-host authentication, binary transfer, and selected shutdown tests. A public HTTPS check also reached the deployed image application landing page. Application development, isolated integration, and public end-to-end acceptance have different evidence for each application.</p>
+        <a href="validation.html" data-i18n="infra.overview.records">Read the validation results →</a>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="infra.overview.contents">Project Sections</h2>
+        <ul class="systems-index">
+          <li>
+            <a href="architecture.html"><strong data-i18n="infra.architecture">System Architecture</strong><span data-i18n="infra.index.architecture">Follow a request across both hosts and into local inference.</span></a>
+          </li>
+          <li>
+            <a href="defense.html"><strong data-i18n="infra.defense">Defense in Depth</strong><span data-i18n="infra.index.defense">See how leases, mutual TLS, and operation grants limit access.</span></a>
+          </li>
+          <li>
+            <a href="network.html"><strong data-i18n="infra.network">Public and Private Networks</strong><span data-i18n="infra.index.network">Find the boundaries between the HTTPS entry, private transit, and compute.</span></a>
+          </li>
+          <li>
+            <a href="applications.html"><strong data-i18n="infra.applications">AI Applications</strong><span data-i18n="infra.index.applications">Explore chat, image generation, audio transcription, and paper analysis.</span></a>
+          </li>
+          <li>
+            <a href="validation.html"><strong data-i18n="infra.validation">Implementation and Validation</strong><span data-i18n="infra.index.validation">Review the measured results and remaining acceptance work.</span></a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
