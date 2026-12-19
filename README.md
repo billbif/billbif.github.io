@@ -15,7 +15,7 @@ Static GitHub Pages portfolio built with native HTML, CSS, and JavaScript. No bu
 
 ## Local preview
 
-From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/`.
+From a checkout containing only the public website files, run `python3 -m http.server --bind 127.0.0.1 8081` in the repository root, then open `http://127.0.0.1:8081/`.
 
 ## Adding a project
 

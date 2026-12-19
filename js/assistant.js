@@ -1,4 +1,4 @@
-import { askAssistant } from "./assistant-api.js?v=20261213.1";
+import { askAssistant } from "./assistant-api.js?v=20261219.1";
 
 const translations = {
   en: {
@@ -71,7 +71,7 @@ widget.innerHTML = `
       <form class="assistant-composer">
         <label for="portfolio-assistant-question" data-assistant-text="question"></label>
         <div class="assistant-compose-row">
-          <textarea id="portfolio-assistant-question" rows="2" required autocomplete="off" aria-describedby="portfolio-assistant-status"></textarea>
+          <textarea id="portfolio-assistant-question" rows="2" required maxlength="350" autocomplete="off" aria-describedby="portfolio-assistant-status"></textarea>
           <button class="assistant-send" type="submit" data-assistant-text="send" disabled></button>
         </div>
       </form>
@@ -184,7 +184,6 @@ form.addEventListener("submit", async event => {
   renderConnection();
   try {
     const answer = await askAssistant({ question, language });
-    if (typeof answer !== "string" || !answer.trim()) throw new Error("Empty assistant response");
     appendMessage("assistant", answer);
     connectionState = "ready";
   } catch {
